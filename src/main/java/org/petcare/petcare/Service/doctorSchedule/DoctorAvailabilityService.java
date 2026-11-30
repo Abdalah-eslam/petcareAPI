@@ -8,6 +8,7 @@ import org.petcare.petcare.Models.Doctor;
 import org.petcare.petcare.Models.DoctorSchedule;
 import org.petcare.petcare.Repository.Appointment.appointmentRepository;
 import org.petcare.petcare.Repository.Appointment.doctor_schedule_Repository;
+import org.petcare.petcare.Response.Appointment.AppointmentResponse;
 import org.petcare.petcare.Response.Appointment.BookingResponse;
 import org.petcare.petcare.Response.Appointment.DoctorDailyScheduleResponse;
 import org.petcare.petcare.Response.Appointment.ShiftResponse;
@@ -105,6 +106,40 @@ public class DoctorAvailabilityService {
                 dayOfWeek,
                 shifts
         );
+    }
+
+    public List<AppointmentResponse> AppointmentmentsForDoctorToday(
+            Long doctorId,
+            LocalDate date
+    )
+    {
+      List<Appointment>appointments=  appointmentRepository.findByDoctor_IdAndDateAndStatusIn(
+                doctorId,
+                date,
+                List.of(
+                        AppointmentStatus.BOOKED,
+                        AppointmentStatus.WAITING,
+                        AppointmentStatus.CALLED,
+                        AppointmentStatus.IN_PROGRESS
+                )
+        );
+
+        List<AppointmentResponse> appointmentResponses = new ArrayList<>();
+        for(Appointment appointment: appointments){
+            AppointmentResponse appointmentResponse = new AppointmentResponse(
+                    appointment.getId(),
+                    appointment.getAppointmentNO(),
+                    appointment.getDoctor().getId(),
+                    appointment.getDoctor().getFirstName(),
+                    appointment.getDate(),
+                    appointment.getStartTime(),
+                    appointment.getEndTime(),
+                    appointment.getStatus()
+            );
+            appointmentResponses.add(appointmentResponse);
+        }
+
+        return appointmentResponses;
     }
 
 

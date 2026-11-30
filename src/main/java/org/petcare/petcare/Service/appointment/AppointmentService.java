@@ -16,6 +16,8 @@ import org.petcare.petcare.Service.doctorSchedule.DoctorAvailabilityService;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.Instant;
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
@@ -114,5 +116,22 @@ public class AppointmentService implements IAppointmentService{
     @Override
     public Appointment getAppointmentsByNO(String appointmentNO) {
         return appointmentRepository.findByAppointmentNO(appointmentNO );
+    }
+
+    public List<Appointment> getAllAppointmentsToPatient(long patientId) {
+
+        if (userService.getUserById(patientId) == null) {
+            throw new ResourceNotFoundException("Patient not found");
+        }
+        return appointmentRepository.findByDoctor_IdAndDateAndStatusIn(
+                patientId,
+                LocalDate.now(),
+                List.of(
+                        AppointmentStatus.BOOKED,
+                        AppointmentStatus.WAITING,
+                        AppointmentStatus.CALLED,
+                        AppointmentStatus.IN_PROGRESS
+                )
+        );
     }
 }

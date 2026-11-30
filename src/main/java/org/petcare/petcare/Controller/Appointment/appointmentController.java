@@ -33,7 +33,7 @@ public class appointmentController {
     }
 
     @GetMapping("/appointment/{NO}")
-    public ResponseEntity<ResponseAPI> getAppointmentByEmail(@PathVariable String NO) {
+    public ResponseEntity<ResponseAPI> getAppointmentByNummber(@PathVariable String NO) {
         Appointment appointment = appointmentService.getAppointmentsByNO(NO);
         return ResponseEntity.ok(new ResponseAPI("success", "success", appointment));
     }
@@ -57,6 +57,8 @@ public class appointmentController {
             return ResponseEntity.ok(new ResponseAPI("success", "success", null));
 
     }
+
+
 
 
 }

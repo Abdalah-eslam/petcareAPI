@@ -7,6 +7,7 @@ import org.petcare.petcare.Mapper.UserMapper;
 import org.petcare.petcare.Models.Doctor;
 import org.petcare.petcare.Models.User;
 import org.petcare.petcare.Request.DoctorRegistrationRequest;
+import org.petcare.petcare.Response.Appointment.AppointmentResponse;
 import org.petcare.petcare.Response.Appointment.DoctorDailyScheduleResponse;
 import org.petcare.petcare.Response.ResponseAPI;
 import org.petcare.petcare.Service.User.userService;
@@ -52,10 +53,17 @@ public class doctorController {
     }
 
     @GetMapping("/{doctorId}/schedule")
-    public ResponseEntity<DoctorDailyScheduleResponse> getDoctorSchedule(
+    public ResponseEntity<ResponseAPI> getDoctorSchedule(
             @PathVariable Long doctorId,
             @RequestParam LocalDate date
     ){
-            return ResponseEntity.ok(doctorAvailabilityService.getDoctorDailySchedule(doctorId, date));
+            return ResponseEntity.ok(new ResponseAPI("DoctorSchedule retrieved successfully","Success", doctorAvailabilityService.getDoctorDailySchedule(doctorId, date)));
+    }
+    @GetMapping("/{doctorId}/today")
+    public ResponseEntity<ResponseAPI> getDoctorAppointmentToday(
+            @PathVariable Long doctorId,
+            @RequestParam(required = false) LocalDate date
+    ){
+        return ResponseEntity.ok(new ResponseAPI("Appointments Today retrieved successfully","Success",doctorAvailabilityService.AppointmentmentsForDoctorToday(doctorId, date)));
     }
 }
