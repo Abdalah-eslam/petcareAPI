@@ -3,6 +3,7 @@ package org.petcare.petcare.Request;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import org.petcare.petcare.Enums.AppointmentStatus;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
@@ -10,7 +11,6 @@ import java.time.LocalTime;
 @NoArgsConstructor
 @AllArgsConstructor
 public class AppointmentUpdateRequest {
-    private String reason ;
+    private AppointmentStatus status;
     private LocalDate date;
-    private LocalTime time;
 }

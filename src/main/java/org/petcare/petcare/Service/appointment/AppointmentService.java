@@ -16,6 +16,7 @@ import org.petcare.petcare.Service.doctorSchedule.DoctorAvailabilityService;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.sql.Date;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.util.List;
@@ -59,7 +60,7 @@ public class AppointmentService implements IAppointmentService{
         appointment.setEndTime(request.endTime());
         appointment.setStatus(AppointmentStatus.BOOKED);
         appointment.setReason(request.reason());
-        appointment.setAppointmentNO("APT-"+ currentUser.getPhoneNumber());
+        appointment.setAppointmentNO("APT-"+ currentUser.getPhoneNumber()+Instant.now().getEpochSecond());
 
         // 6. Save appointment
          appointmentRepository.save(appointment);
@@ -80,12 +81,12 @@ public class AppointmentService implements IAppointmentService{
     @Override
     public Appointment updateAppointment(long appointmentId, AppointmentUpdateRequest request) {
         Appointment appointment = getAppointmentById(appointmentId);
-        if (!Objects.equals(appointment.getStatus(), AppointmentStatus.BOOKED)) {
-            throw new IllegalStateException("Appointment is not in pending state , Sorry this Appointment can't be updated");
+        if (!Objects.equals(appointment.getStatus(), AppointmentStatus.IN_PROGRESS )||
+        request.getDate().isBefore(LocalDate.now())) {
+            throw new IllegalStateException("Appointment is  in Progress state or Data is in Past , Sorry this Appointment can't be updated");
         }
-        appointment.setReason(request.getReason());
         appointment.setDate(request.getDate());
-        appointment.setStartTime(request.getTime());
+        appointment.setStatus(request.getStatus());
         return appointmentRepository.save(appointment);
 
     }

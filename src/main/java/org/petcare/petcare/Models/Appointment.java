@@ -28,6 +28,7 @@ public class Appointment {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private  Long id;
+
     private String reason ;
     private LocalDate date;
     private LocalTime startTime;
